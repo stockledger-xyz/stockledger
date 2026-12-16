@@ -11,7 +11,7 @@ This repository is the working code behind https://stockledger.xyz.
 - **What runs today:** the supply board (every official stock token with supply, Chainlink value and 1, 7 and 30-day net change), a page per stock (daily mints and burns, 30-day supply, largest moves, weekday × hour pattern, facts), the mint window page, and the one-click rebuild.
 - **Where the data comes from:** Robinhood Chain itself. A token counts only when Robinhood's stock-token factory deployed it and still lists it (`tokenAddress(uid()) == token`) and its code is the stock-token proxy; the ticker is never the test. Mints are Transfer logs from address 0, burns Transfer logs to address 0, supply is `totalSupply()`, prices are Chainlink feeds on the same chain.
 - **The rebuild checks, it does not trust:** in your browser, every mint and burn of one token since its creation is added up and compared with `totalSupply()` at the same block; once two on-chain readings exist, the events between them are compared with the change in recorded supply. It reports agreement to the last unit, or the difference.
-- **The contract:** `StockLedgerBook` lets anyone write a supply reading for any official stock token (the contract reads the supply itself) and bind a Chainlink feed that passes a fixed rule. It is written and tested on a fork of mainnet and **not deployed yet**. Daily readings for every token are **planned** after deploy.
+- **The contract:** `StockLedgerBook` lets anyone write a supply reading for any official stock token (the contract reads the supply itself) and bind a Chainlink feed that passes a fixed rule. It is deployed on Robinhood Chain at `0xe96285d5c514bfb41cadbb8fcd2a42d7dc27de24` (block 139,619,656) and verified on the explorer. Binding the Chainlink feeds and daily readings for every token are **planned**; no reading has been written by the team yet.
 - **What nothing here claims:** a mint or a burn is shares moving between the chain and the issuer, not a trade on an exchange and not a price signal. No figure is a safety guarantee. $SLED has no promised value. Data, not advice.
 
 ## Layout
@@ -57,7 +57,7 @@ cd contracts && forge test --fork-url http://127.0.0.1:7201 --evm-version cancun
 
 Checked on 14 December 2026 on this snapshot:
 
-- `npm run typecheck` and `npm run lint`: clean. `npm test`: 44 tests, 44 passed.
+- `npm run typecheck` and `npm run lint`: clean. `npm test`: 45 tests, 45 passed.
 - `forge test`: 22 unit and hostile tests plus 4 invariants passed (512 fuzz runs per fuzz test, 64 invariant runs); the fork
   suite is skipped without a fork URL. With `--fork-url` through `scripts/rpc-relay.mjs` (current Robinhood Chain head):
   5 of 5 fork tests passed, recording real stock tokens, binding their real Chainlink feeds, a batch `recordMany`, and a mint
@@ -67,13 +67,13 @@ Checked on 14 December 2026 on this snapshot:
   `bindFeed` written from the wallet, and no sideways scroll at 360 to 1440 pixels before and after connecting. The local
   book uses a 100-block reading gap instead of 30,000 so the run stays short; every other constructor argument is the
   mainnet value.
-- `verify-deployment` against a local deploy with the mainnet constructor arguments: 12 of 12 checks passed.
+- `verify-deployment` against a local deploy with the mainnet constructor arguments: 12 of 12 checks passed. Against the
+  mainnet deployment (16 December 2026): 12 of 12 checks passed, deploy gas used 1,500,680.
 - Measured gas: deploying StockLedgerBook 1,500,680; a first `record` 176,005 and a later one 80,538 (local chain);
   `bindFeed` 112,044 to 114,951 (fork).
 - Snapshot in `data/ledger.json.gz`, built from the chain on 14 December 2026: 30 days (blocks 114,700,000 to 137,453,026),
   220 official stock tokens, 40,832 mint and 104,586 burn transfers.
-- Not run for this snapshot: the contract is not deployed on mainnet, so `verify-deployment` has run only against a local
-  chain, and the keeper has not sent any transaction.
+- Not run for this snapshot: the keeper has not sent any transaction and no feed has been bound on mainnet yet.
 
 ## Look at the site
 
@@ -89,14 +89,14 @@ Open http://localhost:7200. Everything works with no configuration: the server r
 
 | Contract | Address | Explorer |
 |---|---|---|
-| StockLedgerBook | not deployed yet | — |
+| StockLedgerBook | `0xe96285d5c514bfb41cadbb8fcd2a42d7dc27de24` (block 139,619,656, tx `0x0bf6abcaf05c4a67c4498ce9f157f3b72f85a86c849ebd0c656312121584fae9`) | [Blockscout, verified](https://robinhoodchain.blockscout.com/address/0xe96285d5c514bfb41cadbb8fcd2a42d7dc27de24?tab=contract) |
 
 `StockLedgerBook` keeps supply readings of official Robinhood stock tokens. `record(token)` (or `recordMany` for up to 64) checks that the token is official (proxy code hash and the factory's own list), reads `totalSupply()`, the display multiplier and the bound Chainlink answer itself, and emits a `Supply` event with the previous reading's supply and block; at most one reading per token per 30,000 blocks. `bindFeed(token, feed)` accepts only a feed with the code hash and owner of the Chainlink ETH / USD proxy, 8 decimals and a description naming the token's own symbol; a working binding cannot be replaced. Constructor: `(factory, referenceToken, referenceFeed, minGap)`. It has no owner, no admin, no fee, no pause, no upgrade, and holds no funds.
 
 ## Verify a deployment
 
 ```
-npm run verify-deployment -- --book 0x… --tx 0x…
+npm run verify-deployment -- --book 0xe96285d5c514bfb41cadbb8fcd2a42d7dc27de24 --tx 0x0bf6abcaf05c4a67c4498ce9f157f3b72f85a86c849ebd0c656312121584fae9
 ```
 
 The script checks the chain id, that the creation transaction carries this repository's creation code and the constructor arguments in `src/config/contracts.ts`, that the immutables read back, that the deployed runtime equals what this creation code produces, and that the reference token is official and a known look-alike is not. It prints PASS or FAIL per check.

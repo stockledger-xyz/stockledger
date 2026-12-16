@@ -1,9 +1,9 @@
 import { isAddress } from "@/config/brand";
 
 /*
- * StockLedgerBook on Robinhood Chain. Not deployed yet (14 Dec 2026): the address, the deploy block and the deploy transaction
- * live here (one place) and every page, /api/proof and llms.txt read them. Until the address is set, pages say "not deployed
- * yet", write buttons stay disabled, and the one-click rebuild reconciles a token's whole event history with its supply now.
+ * StockLedgerBook on Robinhood Chain, deployed 16 Dec 2026: the address, the deploy block and the deploy transaction live here
+ * (one place) and every page, /api/proof and llms.txt read them. Without an address, pages say "not deployed yet", write
+ * buttons stay disabled, and the one-click rebuild reconciles a token's whole event history with its supply now.
  *
  * Constructor parameters, fixed at deploy, and why:
  *   factory         0x4783c67b63de2b358ac5951a7d41f47a38f3c046  Robinhood's stock-token factory (tokenAddress(uid) per token)
@@ -13,9 +13,9 @@ import { isAddress } from "@/config/brand";
  *   minGap          30000 blocks  about 57 minutes at 0.1149 s per block: at most one reading per token per hour
  */
 export const DEPLOYED = {
-  book: "" as string,
-  deployBlock: 0,
-  deployTx: "" as string,
+  book: "0xe96285d5c514bfb41cadbb8fcd2a42d7dc27de24" as string,
+  deployBlock: 139_619_656,
+  deployTx: "0x0bf6abcaf05c4a67c4498ce9f157f3b72f85a86c849ebd0c656312121584fae9" as string,
 };
 
 export const PARAMS = {

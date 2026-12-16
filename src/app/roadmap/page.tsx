@@ -1,12 +1,15 @@
 import { Card } from "@/components/ui/Card";
 import { Crumbs, PageHead } from "@/components/ui/PageHead";
+import { bookLive, CONTRACTS } from "@/config/contracts";
 import { pageMeta } from "@/lib/seo";
 
 export const dynamic = "force-static";
 export const metadata = pageMeta({
   path: "/roadmap",
   title: "Roadmap: what Stock Ledger runs now and what is planned",
-  description: "What runs now (board, stock pages, mint window, rebuild, StockLedgerBook written and tested) and what is planned, labelled as planned.",
+  description: bookLive()
+    ? "What runs now (board, stock pages, mint window, rebuild, StockLedgerBook deployed and verified on Robinhood Chain) and what is planned, labelled as planned."
+    : "What runs now (board, stock pages, mint window, rebuild, StockLedgerBook written and tested) and what is planned, labelled as planned.",
 });
 
 const NOW = [
@@ -14,10 +17,14 @@ const NOW = [
   "Stock pages: daily mints and burns, supply over 30 days, largest moves, mint window, facts.",
   "Mint window by weekday and hour (UTC).",
   "One-click rebuild in the browser, no wallet.",
-  "StockLedgerBook contract: written, tested on a fork of mainnet, deploy page ready for the owner.",
+  bookLive()
+    ? `StockLedgerBook contract: deployed on Robinhood Chain at ${CONTRACTS.book} (block ${CONTRACTS.deployBlock}) and verified on the explorer; anyone can write a reading.`
+    : "StockLedgerBook contract: written, tested on a fork of mainnet, deploy page ready for the owner.",
 ];
 const NEXT = [
-  "Deploy StockLedgerBook, bind the Chainlink feeds of every priced stock token and verify the contract on the explorer.",
+  bookLive()
+    ? "Bind the Chainlink feeds of every priced stock token on StockLedgerBook."
+    : "Deploy StockLedgerBook, bind the Chainlink feeds of every priced stock token and verify the contract on the explorer.",
   "A daily keeper writes a reading of every official stock token; the rebuild then checks the change between two readings a day apart.",
   "Done when every official stock token has daily readings for at least 7 days and, for every day, the logged mints minus burns equal the change in recorded supply.",
   "Index the full history from each token's creation on the server (the board starts with 30 days).",
