@@ -22,8 +22,8 @@ const SLUG = "stockledger";
 /** Shown upper case everywhere. The only place the ticker is written. */
 const TICKER = "SLED";
 const DOMAIN = "stockledger.xyz";
-/** X account of the project. The order says "https://x.com/" (not created yet), so empty: hides X links, twitter:site and sameAs. */
-const X_HANDLE: string = "";
+/** X account of the project (confirmed by the owner 16 Dec 2026): footer link, twitter:site/creator, sameAs, llms.txt. */
+const X_HANDLE: string = "stockledgerxyz";
 
 export const BRAND = {
   name: NAME,
@@ -44,8 +44,8 @@ export const BRAND = {
   x: X_HANDLE ? `https://x.com/${X_HANDLE}` : "",
   hasX: X_HANDLE.length > 0,
   xHandle: X_HANDLE ? `@${X_HANDLE}` : "",
-  /** Public source repository: none announced yet, so empty (hides the footer link, sameAs and the llms.txt source line). */
-  github: "" as string,
+  /** Public source repository (footer link, sameAs, llms.txt source line). */
+  github: "https://github.com/stockledger-xyz/stockledger" as string,
   /** Fallback for private security reports (README Security). */
   securityEmail: `security@${DOMAIN}`,
   ca: CA,

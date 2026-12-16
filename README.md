@@ -6,7 +6,7 @@ Every stock token on Robinhood Chain is minted and burned as people move in and 
 
 ## Read this before anything else
 
-This repository is the working code behind https://stockledger.xyz.
+This repository (https://github.com/stockledger-xyz/stockledger) is the working code behind https://stockledger.xyz. Project account on X: https://x.com/stockledgerxyz.
 
 - **What runs today:** the supply board (every official stock token with supply, Chainlink value and 1, 7 and 30-day net change), a page per stock (daily mints and burns, 30-day supply, largest moves, weekday × hour pattern, facts), the mint window page, and the one-click rebuild.
 - **Where the data comes from:** Robinhood Chain itself. A token counts only when Robinhood's stock-token factory deployed it and still lists it (`tokenAddress(uid()) == token`) and its code is the stock-token proxy; the ticker is never the test. Mints are Transfer logs from address 0, burns Transfer logs to address 0, supply is `totalSupply()`, prices are Chainlink feeds on the same chain.
@@ -150,7 +150,7 @@ Fork the repository, branch from `main`, and run `npm run typecheck`, `npm test`
 
 ## Security
 
-Please do not open a public issue for a suspected vulnerability. Use GitHub private vulnerability reporting: open the **Security** tab of this repository and choose **Report a vulnerability**. The contract, the API routes, the RPC relay and transaction building are in scope; wallets, RPC providers, explorers and launchpads are not. There is no bug bounty.
+Please do not open a public issue for a suspected vulnerability. Use GitHub private vulnerability reporting: open the **Security** tab of this repository (https://github.com/stockledger-xyz/stockledger/security) and choose **Report a vulnerability**. The contract, the API routes, the RPC relay and transaction building are in scope; wallets, RPC providers, explorers and launchpads are not. There is no bug bounty.
 
 ## Notices and license
 
