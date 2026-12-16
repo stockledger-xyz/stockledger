@@ -1097,6 +1097,19 @@ body {
     order: 5;
     flex: 1 1 100%;
   }
+  /* Menu, logo and Connect wallet share the first row; with ".xyz" at 26 px they wrapped into three rows and the logo was
+     pushed above the bar. */
+  .sl-top .sl-logo {
+    font-size: 22px;
+    gap: 6px;
+  }
+  .sl-top .sl-logo img {
+    width: 26px;
+    height: 26px;
+  }
+  .sl-top .sl-logo small {
+    display: none;
+  }
   .sl-toplinks .hide-sm {
     display: none;
   }
@@ -1112,6 +1125,23 @@ body {
   }
 }
 
+@media (max-width: 399px) {
+  .sl-top {
+    gap: 8px;
+  }
+  .sl-top .sl-logo {
+    font-size: 20px;
+  }
+  .sl-top .sl-navconnect {
+    padding: 6px 12px;
+  }
+}
+@media (max-width: 339px) {
+  /* Mark only; the link keeps the name in its aria-label. */
+  .sl-top .sl-logo > span {
+    display: none;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .sl-ticker-track {
     animation: none;

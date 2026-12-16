@@ -3,7 +3,7 @@ import { BRAND, CHAIN, hasGithub } from "@/config/brand";
 import { bookSentence } from "@/config/contracts";
 
 /** Share image version: bump when public/og.jpg changes (scripts/make-assets.mjs prints it). */
-export const OG_V = "986c9039";
+export const OG_V = "36357f8c";
 export const OG_ALT = `${BRAND.name}: mint and burn supply of every official Robinhood stock token, read from Robinhood Chain.`;
 
 export const HOME_TITLE = `${BRAND.name} | Stock token supply on Robinhood Chain, minted and burned day by day`;

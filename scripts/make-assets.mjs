@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// Brand art. Until the owner sends his own files, the mark is drawn here (same shape as src/components/shell/Mark.tsx):
+// Brand art. The owner's files are in place since 16 Dec 2026 (run with --from); without --from the old drawn placeholder is
+// written instead:
 //   node scripts/make-assets.mjs
 //     writes public/brand/stockledger-{mark,logo,banner}.webp, src/app/icon.png, apple-icon.png, favicon.ico and public/og.jpg,
 //     and prints OG_V for src/lib/seo.ts (the share image's sha256, first 8 hex).
@@ -53,13 +54,20 @@ if (fromIdx > 0) {
   await sharp(Buffer.from(banner)).webp({ quality: 90 }).toFile(p("public/brand/stockledger-banner.webp"));
 }
 
-const logo = readFileSync(p("public/brand/stockledger-logo.webp"));
-await sharp(logo).resize(192, 192).png().toFile(p("src/app/icon.png"));
-await sharp(logo).resize(180, 180).png().toFile(p("src/app/apple-icon.png"));
+// Icons: the drawn tile, or with the owner's files the ring mark on a white square (the square avatar has wide margins, so at
+// 16 px its ring would shrink to a blur; the white field keeps the black ring readable on dark browser tabs).
+const iconFrom = async (size, pad) => {
+  if (fromIdx < 0) return sharp(readFileSync(p("public/brand/stockledger-logo.webp"))).resize(size, size, { kernel: "lanczos3" }).ensureAlpha().png().toBuffer();
+  const inner = size - 2 * pad;
+  const m = await sharp(readFileSync(p("public/brand/stockledger-mark.webp"))).resize(inner, inner, { fit: "contain", background: "#ffffff00", kernel: "lanczos3" }).png().toBuffer();
+  return sharp({ create: { width: size, height: size, channels: 4, background: "#ffffff" } }).composite([{ input: m, left: pad, top: pad }]).png().toBuffer();
+};
+writeFileSync(p("src/app/icon.png"), await iconFrom(192, 12));
+writeFileSync(p("src/app/apple-icon.png"), await iconFrom(180, 18));
 
 // favicon.ico with 16, 32 and 48 px PNG images.
 const sizes = [16, 32, 48];
-const pngs = await Promise.all(sizes.map((s) => sharp(logo).resize(s, s, { kernel: "lanczos3" }).ensureAlpha().png().toBuffer()));
+const pngs = await Promise.all(sizes.map((s) => iconFrom(s, s >= 48 ? 2 : 1)));
 const head = Buffer.alloc(6 + 16 * sizes.length);
 head.writeUInt16LE(0, 0);
 head.writeUInt16LE(1, 2);

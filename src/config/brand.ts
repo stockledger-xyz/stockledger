@@ -11,7 +11,7 @@ const CA: string = "TBA";
  * 14 Dec 2026: stockledger.xyz answers NXDOMAIN and whois "not found" (not registered yet), so false. The lead flips it once
  * the host serves the site.
  */
-export const DOMAIN_LIVE = false;
+export const DOMAIN_LIVE = true;
 
 export const isAddress = (v: string): v is `0x${string}` => /^0x[0-9a-fA-F]{40}$/.test(v);
 

@@ -12,5 +12,5 @@ test("nothing is claimed before it exists: no CA, no X handle, no repository lin
   assert.equal(TOKEN.isLive, false);
   assert.equal(BRAND.hasX, false);
   assert.equal(hasGithub, false);
-  assert.equal(DOMAIN_LIVE, false);
+  assert.equal(DOMAIN_LIVE, true);
 });
