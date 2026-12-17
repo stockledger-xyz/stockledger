@@ -2,8 +2,8 @@
 // To publish the real token contract address, replace the value of CA below. The header pill, the footer, the token page
 // and every explorer link derive from it. Anything that is not a 0x + 40 hex address is treated as "not launched yet".
 
-/** Contract address of $SLED on Robinhood Chain. "TBA" until the token exists: anything that is not 0x + 40 hex reads as not launched. */
-const CA: string = "TBA";
+/** Contract address of $STLG on Robinhood Chain. "TBA" until the token exists: anything that is not 0x + 40 hex reads as not launched. */
+const CA: string = "0x707ebcaff267fcc7e3773408794888079c8e2050";
 
 /**
  * True once the domain serves this site. While false, pages carry noindex and a production *.vercel.app host is served as is
@@ -20,7 +20,7 @@ const NAME = "Stock Ledger";
 const SHORT = "Stock Ledger";
 const SLUG = "stockledger";
 /** Shown upper case everywhere. The only place the ticker is written. */
-const TICKER = "SLED";
+const TICKER = "STLG";
 const DOMAIN = "stockledger.xyz";
 /** X account of the project (confirmed by the owner 16 Dec 2026): footer link, twitter:site/creator, sameAs, llms.txt. */
 const X_HANDLE: string = "stockledgerxyz";
@@ -121,7 +121,7 @@ export function chartUrl(address: string): string | null {
 }
 
 /**
- * Where $SLED launches: TBA in public copy (statements say "launchpad TBA"). Internal note: Pons on Robinhood Chain is the
+ * Where $STLG launches: TBA in public copy (statements say "launchpad TBA"). Internal note: Pons on Robinhood Chain is the
  * likely launchpad, as for the owner's other launches. Before the CA is real, the buy button opens the launchpad home and says "At launch".
  * Stock Ledger never needs the token: the board, the rebuild and recording a reading are free apart from gas.
  */

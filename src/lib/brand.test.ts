@@ -4,12 +4,12 @@ import { BRAND, DOMAIN_LIVE, TOKEN, hasGithub } from "../config/brand";
 
 test("brand basics", () => {
   assert.equal(BRAND.name, "Stock Ledger");
-  assert.equal(BRAND.symbol, "$SLED");
+  assert.equal(BRAND.symbol, "$STLG");
   assert.equal(BRAND.url, "https://stockledger.xyz");
 });
 
-test("nothing is claimed before it exists: no CA yet; X and repository point at the confirmed accounts; domain live", () => {
-  assert.equal(TOKEN.isLive, false);
+test("launch state: CA live; X and repository point at the confirmed accounts; domain live", () => {
+  assert.equal(TOKEN.isLive, true);
   assert.equal(BRAND.hasX, true);
   assert.equal(BRAND.x, "https://x.com/stockledgerxyz");
   assert.equal(BRAND.xHandle, "@stockledgerxyz");

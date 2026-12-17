@@ -12,7 +12,7 @@ This repository (https://github.com/stockledger-xyz/stockledger) is the working 
 - **Where the data comes from:** Robinhood Chain itself. A token counts only when Robinhood's stock-token factory deployed it and still lists it (`tokenAddress(uid()) == token`) and its code is the stock-token proxy; the ticker is never the test. Mints are Transfer logs from address 0, burns Transfer logs to address 0, supply is `totalSupply()`, prices are Chainlink feeds on the same chain.
 - **The rebuild checks, it does not trust:** in your browser, every mint and burn of one token since its creation is added up and compared with `totalSupply()` at the same block; once two on-chain readings exist, the events between them are compared with the change in recorded supply. It reports agreement to the last unit, or the difference.
 - **The contract:** `StockLedgerBook` lets anyone write a supply reading for any official stock token (the contract reads the supply itself) and bind a Chainlink feed that passes a fixed rule. It is deployed on Robinhood Chain at `0xe96285d5c514bfb41cadbb8fcd2a42d7dc27de24` (block 139,619,656) and verified on the explorer. Binding the Chainlink feeds and daily readings for every token are **planned**; no reading has been written by the team yet.
-- **What nothing here claims:** a mint or a burn is shares moving between the chain and the issuer, not a trade on an exchange and not a price signal. No figure is a safety guarantee. $SLED has no promised value. Data, not advice.
+- **What nothing here claims:** a mint or a burn is shares moving between the chain and the issuer, not a trade on an exchange and not a price signal. No figure is a safety guarantee. $STLG has no promised value. Data, not advice.
 
 ## Layout
 
@@ -124,7 +124,7 @@ The site offers to add it when you connect.
 
 ## Token
 
-$SLED is the Stock Ledger token on Robinhood Chain. Contract address: announced on https://stockledger.xyz/token at launch. It has no promised value. Token features (alerts for large mints and burns, a higher-volume data API) are a Concept and not built; the board, the rebuild and recording readings stay free.
+$STLG is the Stock Ledger token on Robinhood Chain. Contract address on Robinhood Chain: `0x707ebcaff267fcc7e3773408794888079c8e2050`, the only one (also on https://stockledger.xyz/token). It has no promised value. Token features (alerts for large mints and burns, a higher-volume data API) are a Concept and not built; the board, the rebuild and recording readings stay free.
 
 ## Deploy your own
 

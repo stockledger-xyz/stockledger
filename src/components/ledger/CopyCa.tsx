@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { BRAND, TOKEN, explorerToken } from "@/config/brand";
 
-/* The $SLED address with a copy button. Before launch it says TBA and there is nothing to copy. */
+/* The $STLG address with a copy button. Before launch it says TBA and there is nothing to copy. */
 export function CopyCa() {
   const [done, setDone] = useState(false);
   if (!TOKEN.isLive)

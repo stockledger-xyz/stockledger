@@ -5,7 +5,7 @@ import { CONTRACTS } from "@/config/contracts";
 /*
  * Rules for the JSON-RPC relay, kept apart from the route so they can be tested. Every request is priced in units; each network
  * has a budget and the whole site has a ceiling. Only the request shapes the site itself issues pass:
- *   - eth_call to the contracts the site reads (StockLedgerBook, the stock-token factory, the Chainlink ETH/USD feed, $SLED once it
+ *   - eth_call to the contracts the site reads (StockLedgerBook, the stock-token factory, the Chainlink ETH/USD feed, $STLG once it
  *     exists), or to ANY address when the call is one of a few plain read selectors (symbol, totalSupply, latestRoundData...)
  *     with a small gas cap. No state overrides;
  *   - eth_getLogs for ONE address that is an official stock token (mint/burn Transfer topics only, at most 10,000,000 blocks) or

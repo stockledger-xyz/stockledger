@@ -52,7 +52,7 @@ function CaYellow() {
           {done ? <CheckIcon size={11} /> : <CopyIcon size={11} />} {done ? "COPIED" : "COPY"}
         </button>
       ) : (
-        <span className="chip" title="The $SLED token has not launched; there is no address to copy yet.">
+        <span className="chip" title="The $STLG token has not launched; there is no address to copy yet.">
           NOT LAUNCHED
         </span>
       )}
@@ -247,7 +247,7 @@ export function Shell({ stocks, children }: { stocks: ShellStock[]; children: Re
             Evidence <span className="sl-badge">ON-CHAIN</span>
           </Link>
           <Link href="/token" className="sl-toplink hide-sm max-lg:hidden">
-            {BRAND.symbol} <span className="sl-badge">TBA</span>
+            {BRAND.symbol}{TOKEN.isLive ? null : <> <span className="sl-badge">TBA</span></>}
           </Link>
           <NavWallet label="Connect wallet" className="sl-navconnect" />
         </nav>
